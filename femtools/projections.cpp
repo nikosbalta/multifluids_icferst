@@ -29,6 +29,8 @@
 
 
 #include <confdefs.h>
+/* Fortran name-mangling helpers */
+#include "../include/fmangle.h"
 
 #include <cmath>
 #include <iostream>

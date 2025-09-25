@@ -1,4 +1,5 @@
         CC JudyMalloc.c
+        CC Judy1Tables.c
         CC Judy1Test.c
         CC j__udy1Test.c
         CC Judy1Set.c
@@ -19,7 +20,6 @@
         CC Judy1CreateBranch.c
         CC Judy1InsertBranch.c
         CC Judy1MallocIF.c
-        CC Judy1Tables.c
         CC JudyLByCount.c
         CC JudyLCount.c
         CC JudyLDecascade.c
@@ -30,6 +30,7 @@
         CC JudyLMemActive.c
         CC JudyLNext.c
         CC JudyLPrev.c
+        CC JudyLTables.c
         CC JudyLCascade.c
         CC JudyLCreateBranch.c
         CC JudyLDel.c
@@ -40,6 +41,5 @@
         CC JudyLMemUsed.c
         CC JudyLNextEmpty.c
         CC JudyLPrevEmpty.c
-        CC JudyLTables.c
         CC JudySL.c
         CC JudyHS.c

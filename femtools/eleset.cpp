@@ -1,3 +1,4 @@
+#include "fmangle.h"      // brings F77_FUNC_ and REAL
 #include <confdefs.h>
 
 #include <set>

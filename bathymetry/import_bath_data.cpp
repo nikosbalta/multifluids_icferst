@@ -35,6 +35,7 @@ USA
 
 #include "SampleNetCDF2.h"
 #include "confdefs.h"
+#include "../include/fmangle.h"
 
 using namespace std;
 

@@ -26,7 +26,7 @@
 #    USA
 SHELL = /bin/bash
 
-PACKAGE_NAME = fluidity
+PACKAGE_NAME = ICFERST
 
 FLUIDITY = $(PACKAGE_NAME)
 
@@ -37,7 +37,7 @@ LIB_FLUIDITY = ./lib/lib$(FLUIDITY).a
 SLIB_FLUIDITY = lib$(FLUIDITY).so
 
 # Follow: www.gnu.org/prep/standards/html_node/Directory-Variables.html
-PACKAGE_NAME = fluidity
+PACKAGE_NAME = ICFERST
 prefix  = /usr/local
 exec_prefix  = ${prefix}
 bindir = ${exec_prefix}/bin
@@ -47,32 +47,32 @@ docdir = ${prefix}/share/doc/${PACKAGE_TARNAME}/
 htmldir = ${docdir}/
 pdfdir = ${docdir}/
 
-FC      = mpif90
-FCFLAGS = -ffast-math -frecord-marker=4  -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include -fno-realloc-lhs -ffree-line-length-none -ffixed-line-length-none  -O3 -I/media/hh210/data2/Petsc/petsc-3.19.5/include -I/media/hh210/data2/Petsc/petsc-3.19.5/arch-linux-c-debug/include -I/usr/include/python3.12 -fdefault-real-8 -fdefault-double-8
+FC      = /usr/bin/mpif90
+FCFLAGS = -g -O2 -fallow-argument-mismatch  -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include -ffree-line-length-none -ffixed-line-length-none -O3 -fPIC -fdefault-real-8 -fdefault-double-8 -I/usr/include/vtk-9.1
 
-MPIF90  = mpif90
-MPICC   = mpicc
-MPICXX  = mpicxx
+MPIF90  = /usr/bin/mpifort
+MPICC   = /usr/bin/mpicc
+MPICXX  = /usr/bin/mpicxx
 
-CC	= mpicc
-CFLAGS	=  -I/usr/include/python3.12 -I/usr/include/python3.12 -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include -I/media/hh210/data2/Petsc/petsc-3.19.5/include -I/media/hh210/data2/Petsc/petsc-3.19.5/arch-linux-c-debug/include -DHAVE_PETSC  -I/usr/include/vtk-9.1 -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi  -I/usr/include/python3.12 -I/usr/include/python3.12 -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include -DFLUIDITY_PYTHON_MODULE_PATH=\"/media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/python\"  -O3 -I/media/hh210/data2/Petsc/petsc-3.19.5/include -I/media/hh210/data2/Petsc/petsc-3.19.5/arch-linux-c-debug/include
+CC	= /usr/bin/mpicc
+CFLAGS	=  -DOMPI_SKIP_MPICXX -DMPICH_SKIP_MPICXX -I/usr/include/python3.12 -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include   -I/usr/include/hdf5/openmpi -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/fortran/gfortran-mod-15/openmpi -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi  -I/usr/include/hdf5/openmpi  -I/usr/include/hdf5/serial  -Wdate-time -D_FORTIFY_SOURCE=3 -I/usr/lib/petscdir/petsc3.19/x86_64-linux-gnu-real/include   -I/usr/include/hypre  -I/usr/include/arpack  -I/usr/include/vtk-9.1 -g -O2 -fopenmp -fopenmp -I/usr/include/python3.12 -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include -O3 -fPIC
 
-CXX	= mpicxx
-CXXFLAGS=  -I/usr/include/python3.12 -I/usr/include/python3.12 -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include -I/media/hh210/data2/Petsc/petsc-3.19.5/include -I/media/hh210/data2/Petsc/petsc-3.19.5/arch-linux-c-debug/include -DHAVE_PETSC  -I/usr/include/vtk-9.1 -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=c++11 -I./include
+CXX	= /usr/bin/mpicxx
+CXXFLAGS=  -DOMPI_SKIP_MPICXX -DMPICH_SKIP_MPICXX -I/usr/include/python3.12 -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include   -I/usr/include/hdf5/openmpi -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/fortran/gfortran-mod-15/openmpi -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi  -I/usr/include/hdf5/openmpi  -I/usr/include/hdf5/serial  -Wdate-time -D_FORTIFY_SOURCE=3 -I/usr/lib/petscdir/petsc3.19/x86_64-linux-gnu-real/include   -I/usr/include/hypre  -I/usr/include/arpack  -I/usr/include/vtk-9.1 -g -O2  -I/usr/include/python3.12 -DHAVE_NUMPY -I/usr/lib/python3/dist-packages/numpy/core/include -O3 -fPIC -I/usr/include/vtk-9.1 -I./include
 
-LINKER  = mpicxx    $(CXXFLAGS)
+LINKER  = /usr/bin/mpicxx  -fopenmp $(CXXFLAGS)
 
-FLLINKER = mpif90    $(FCFLAGS)
+FLLINKER = /usr/bin/mpif90  -fopenmp $(FCFLAGS)
 
 LIBS = -L./lib -l$(FLUIDITY) -lmpi_mpifh -ltrilinos_zoltan \
         ./lib/libadaptivity.a ./lib/libvtkfortran.a \
-       /media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspatialindex.a /media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspud.a ./lib/libjudy.a \
-       -lmba2d -lparmetis -lmetis -L/media/hh210/data2/Petsc/petsc-3.19.5/arch-linux-c-debug/lib -lpetsc -lnetcdff -lnetcdf  -llapack -ludunits2 -lpthread -lm -lstdc++  -L/usr/lib/python3.12/config-3.12-x86_64-linux-gnu -L/usr/lib/x86_64-linux-gnu -lpython3.12 -ldl  -lm  -ldl -lpthread -lutil -lm  -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -lgfortran -lm -lquadmath  -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -lgfortran -lm -lquadmath -L./lib  -lvtkCommonCore-9.1 -lvtkCommonDataModel-9.1 -lvtkCommonExecutionModel-9.1 -lvtkFiltersCore-9.1 -lvtkFiltersVerdict-9.1 -lvtkIOCore-9.1 -lvtkIOXML-9.1 -lvtkIOGeometry-9.1 -lvtkIOLegacy-9.1 -lvtkIOParallelXML-9.1 -lvtkParallelMPI-9.1 -lvtkIOXMLParser-9.1 -lvtkCommonSystem-9.1 -lvtkCommonMisc-9.1 -lvtkCommonMath-9.1 -lvtksys-9.1 -ldl -lpthread -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi_cxx -lmpi  -lblas  -L/usr/lib/gcc/x86_64-linux-gnu/13 -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/13/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/13/../../.. -lgfortran -lm -lquadmath  
+       /home/nbaltas/dev_ub24/multifluids_icferst/lib/libspatialindex.a /home/nbaltas/dev_ub24/multifluids_icferst/lib/libspud.a ./lib/libjudy.a \
+         -lstdc++ -L/usr/lib/x86_64-linux-gnu -lpython3.12 -Xlinker -export-dynamic -Wl,-O1 -Wl,-Bsymbolic-functions -ldl -lm -lblas  -llapack  -L/usr/lib/x86_64-linux-gnu/hdf5/openmpi -lhdf5 -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi  -lnetcdf_mpi -L/usr/lib/x86_64-linux-gnu/hdf5/openmpi  -lnetcdff  -L/usr/lib/petscdir/petsc3.19/x86_64-linux-gnu-real/lib -lpetsc_real   -lHYPRE -lHYPRE -larpack  -ltcmalloc_minimal  -lblas   
 
 OBJS = $(shell find . -mindepth 2 -maxdepth 2 -name '*.c' -o -name '*.cpp' -o -name '*.[fF]' -o -name '*.F90' | grep -v ^./lib | xargs)
 MAKE = gmake -s
 
-AR = ar
+AR = /usr/bin/ar
 
 ARFLAGS	= -cr
 
@@ -80,7 +80,7 @@ EVAL = tools/silenteval.sh
 
 SED = /usr/bin/sed
 
-ifeq (yes,yes)
+ifeq (,yes)
 LIBMBA2D = lib/libmba2d.a
 endif
 ifeq (,yes)
@@ -96,7 +96,7 @@ ifneq (no,yes)
 else
 	EXCLUDE_TAGS := $(EXCLUDE_TAGS) -e nozoltan
 endif
-ifneq (yes,yes)
+ifneq (,yes)
 	EXCLUDE_TAGS := $(EXCLUDE_TAGS) -e 2dadapt
 endif
 ifneq (no,yes)
@@ -112,8 +112,8 @@ endif
 default: bin/$(FLUIDITY)
 
 sub_system: $(LIBMBA2D) $(LIBMBA3D)  \
-	lib/libadaptivity.a lib/libvtkfortran.a /media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspatialindex.a \
-	/media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspud.a ./lib/libjudy.a include/version.h
+	lib/libadaptivity.a lib/libvtkfortran.a /home/nbaltas/dev_ub24/multifluids_icferst/lib/libspatialindex.a \
+	/home/nbaltas/dev_ub24/multifluids_icferst/lib/libspud.a ./lib/libjudy.a include/version.h
 
 ./lib/libjudy.a:
 	@echo '    MKDIR lib'; mkdir -p lib
@@ -129,19 +129,19 @@ lib/libmba3d.a:
 
 lib/libadaptivity.a:
 	@echo '    MKDIR lib'; mkdir -p lib
-	@echo '    MAKE libadaptivity'; $(MAKE) -s -C libadaptivity && cp libadaptivity/lib/libadaptivity.a lib/
+	@echo "    MAKE libadaptivity"; $(MAKE) -s -C libadaptivity && cp libadaptivity/lib/libadaptivity.a lib/
 
 lib/libvtkfortran.a:
 	@echo '    MKDIR lib'; mkdir -p lib
 	echo '    MAKE libvtkfortran'; $(MAKE) -C libvtkfortran 2>make.log 2>&1 && cp libvtkfortran/libvtkfortran.a lib/ && cp libvtkfortran/*.mod include/
 
-/media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspatialindex.a:
+/home/nbaltas/dev_ub24/multifluids_icferst/lib/libspatialindex.a:
 	@echo '    MKDIR lib'; mkdir -p lib
 	echo '    MAKE libspatialindex'; $(MAKE) -C spatialindex-1.8.0 && $(MAKE) -C spatialindex-1.8.0 install >> make.log 2>&1
 
-/media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspud.a:
+/home/nbaltas/dev_ub24/multifluids_icferst/lib/libspud.a:
 	@echo '    MKDIR lib'; mkdir -p lib
-ifeq (,yes)
+ifeq (@SPUD_ONLY@,yes)
 	echo '    MAKE libspud'; $(MAKE) -C libspud && $(MAKE) -C libspud install-libspud
 else
 	echo '    MAKE libspud'; $(MAKE) -C libspud &&  $(MAKE) -C libspud install-libspud && cd libspud/python && python3 setup.py build && cd ../.. && cp libspud/python/build/lib*/libspud*.so python/
@@ -160,9 +160,9 @@ ifeq (,yes)
 	@$(MAKE) -C 
 endif
 
-/media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/include/spud.h: /media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspud.a
+/home/nbaltas/dev_ub24/multifluids_icferst/include/spud.h: /home/nbaltas/dev_ub24/multifluids_icferst/lib/libspud.a
 
-main.o: include/version.h /media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/include/spud.h
+main.o: include/version.h /home/nbaltas/dev_ub24/multifluids_icferst/include/spud.h
 
 include/version.h: version-info
 	@bin/version-info $@
@@ -237,7 +237,7 @@ manual:
 	@cd manual; $(MAKE)
 
 python_build:
-ifeq (,yes)
+ifeq (yes,yes)
 	@echo "    MAKE python"
 	@cd python; python3 setup.py build > build.log 2>&1
 	@cd python/fluidity; find ../build/lib* -name '*.so' -exec ln -sf {} . \;
@@ -393,7 +393,7 @@ clean: clean-light clean-test python_clean clean-debian
 	@cd libvtkfortran; $(MAKE) clean
 	@echo "    CLEAN libjudy"
 	@cd libjudy; $(MAKE) clean >> make.log 2>&1
-ifeq ($(abspath /media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspud.a),$(abspath lib/libspud.a))
+ifeq ($(abspath /home/nbaltas/dev_ub24/multifluids_icferst/lib/libspud.a),$(abspath lib/libspud.a))
 	@echo "    CLEAN libspud"
 	@cd libspud; $(MAKE) clean
 endif
@@ -407,7 +407,7 @@ endif
 	@cd libwm; $(MAKE) clean
 	@echo "    CLEAN manual"
 	@cd manual; $(MAKE) clean
-	@echo '    CLEAN libadaptivity'; $(MAKE) -s -C libadaptivity clean
+	@echo "    CLEAN libadaptivity"; $(MAKE) -s -C libadaptivity clean
 	@rm -fr lib*/configure.lineno include/*.mod *.cache core *.o config.status
 	@find ./ \( -name work.pc \) -exec rm {} \;
 	@find ./ \( -name work.pcl \) -exec rm {} \;
@@ -500,7 +500,7 @@ setuputs:
 	@ln -sf ../../tests/data bin/tests/data
 
 build_unittest: fluidity_library libfemtools setuputs
-ifeq (/media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/lib/libspud.a,./lib/libspud.a)
+ifeq (/home/nbaltas/dev_ub24/multifluids_icferst/lib/libspud.a,./lib/libspud.a)
 	@echo "    UNITTEST libspud"
 	@cd libspud/src/tests; $(MAKE) test-binaries; find bin/* -maxdepth 1 -type f -exec ln -sf ../../libspud/src/tests/{} ../../../bin/tests \;
 endif
@@ -540,7 +540,7 @@ schema: bin/spud-preprocess
 .PHONY: makefiles
 
 makefiles: sub_system scripts
-ifneq (,yes)
+ifneq (@GFORTRAN_4_5_OR_NEWER@,yes)
 	@echo "makefile dependency generation requires gfortran (>=4.5)"
 	@false
 endif

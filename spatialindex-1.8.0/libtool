@@ -2,7 +2,7 @@
 
 # libtool - Provide generalized library-building support services.
 # Generated automatically by config.status (spatialindex-src) 1.8.0
-# Libtool was configured on host ese-haiyang:
+# Libtool was configured on host ubuntu2404:
 # NOTE: Changes made to this file will be lost: look at ltmain.sh.
 #
 #   Copyright (C) 1996, 1997, 1998, 1999, 2000, 2001, 2003, 2004, 2005,
@@ -50,7 +50,7 @@ build_libtool_libs=no
 build_old_libs=yes
 
 # What type of objects to build.
-pic_mode=no
+pic_mode=yes
 
 # Whether or not to optimize for fast installation.
 fast_install=needless
@@ -161,7 +161,7 @@ old_postuninstall_cmds=""
 lock_old_archive_extraction=no
 
 # A C compiler.
-LTCC="mpicc"
+LTCC="gcc"
 
 # LTCC compiler flags.
 LTCFLAGS="-Wall -Wno-long-long -pedantic "
@@ -302,7 +302,7 @@ reload_cmds="\$LD\$reload_flag -o \$output\$reload_objs"
 old_archive_cmds="\$AR \$AR_FLAGS \$oldlib\$oldobjs~\$RANLIB \$tool_oldlib"
 
 # A language specific compiler.
-CC="mpicc"
+CC="gcc"
 
 # Is the compiler the GNU compiler?
 with_gcc=yes
@@ -317,7 +317,7 @@ pic_flag=" -fPIC -DPIC"
 wl="-Wl,"
 
 # Compiler flag to prevent dynamic linking.
-link_static_flag=""
+link_static_flag="-static"
 
 # Does compiler simultaneously support -c and -o options?
 compiler_c_o="yes"
@@ -10103,7 +10103,7 @@ reload_cmds="\$LD\$reload_flag -o \$output\$reload_objs"
 old_archive_cmds="\$AR \$AR_FLAGS \$oldlib\$oldobjs~\$RANLIB \$tool_oldlib"
 
 # A language specific compiler.
-CC="mpicxx"
+CC="/usr/bin/mpicxx"
 
 # Is the compiler the GNU compiler?
 with_gcc=yes

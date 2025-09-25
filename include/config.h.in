@@ -1,15 +1,13 @@
-/* include/config.h.in.  Generated from configure.in by autoheader.  */
+/* include/config.h.in.  Generated from configure.ac by autoheader.  */
 
-/* Define to dummy `main' function (if any) required to link to the Fortran
-   libraries. */
-#undef F77_DUMMY_MAIN
+/* Building on Darwin */
+#undef DARWIN
 
-/* Define to a macro mangling the given C identifier (in lower and upper
-   case), which must not contain underscores, for linking with Fortran. */
-#undef F77_FUNC
+/* Enable debug code */
+#undef DDEBUG
 
-/* As F77_FUNC, but for C identifiers containing underscores. */
-#undef F77_FUNC_
+/* Default REAL=8 */
+#undef DOUBLEP
 
 /* Define to dummy `main' function (if any) required to link to the Fortran
    libraries. */
@@ -18,11 +16,14 @@
 /* Define if F77 and FC dummy `main' functions are identical. */
 #undef FC_DUMMY_MAIN_EQ_F77
 
-/* Define if you have libadjoint. */
-#undef HAVE_ADJOINT
+/* Have libadaptivity */
+#undef HAVE_ADAPTIVITY
 
-/* Define if you have a BLAS library. */
-#undef HAVE_BLAS
+/* Define to 1 if you have the <dlfcn.h> header file. */
+#undef HAVE_DLFCN_H
+
+/* Have Exodus-II */
+#undef HAVE_EXODUSII
 
 /* Define to 1 if you have the file `hyperlight/Hyperlight.cpp'. */
 #undef HAVE_HYPERLIGHT_HYPERLIGHT_CPP
@@ -42,80 +43,74 @@
 /* Define to 1 if you have the file `hyperlight/Sky.h'. */
 #undef HAVE_HYPERLIGHT_SKY_H
 
-/* Define if you have hypre library. */
+/* Have Hypre preconditioners */
 #undef HAVE_HYPRE
+
+/* Define to 1 if you have the <HYPRE.h> header file. */
+#undef HAVE_HYPRE_H
+
+/* Define to 1 if you have the <hypre/HYPRE.h> header file. */
+#undef HAVE_HYPRE_HYPRE_H
 
 /* Define to 1 if you have the <inttypes.h> header file. */
 #undef HAVE_INTTYPES_H
 
-/* Define if you have LAPACK library. */
-#undef HAVE_LAPACK
+/* Have Judy */
+#undef HAVE_JUDY
 
 /* Define to 1 if you have the `arpack' library (-larpack). */
 #undef HAVE_LIBARPACK
 
-/* Define to 1 if you have the `dl' library (-ldl). */
-#undef HAVE_LIBDL
+/* Define to 1 if you have the `blas' library (-lblas). */
+#undef HAVE_LIBBLAS
 
-/* Define to 1 if you have the `exodus' library (-lexodus). */
-#undef HAVE_LIBEXODUS
+/* Have CGAL */
+#undef HAVE_LIBCGAL
 
-/* Define to 1 if you have the `exoIIv2c' library (-lexoIIv2c). */
-#undef HAVE_LIBEXOIIV2C
+/* Define to 1 if you have the `lapack' library (-llapack). */
+#undef HAVE_LIBLAPACK
 
-/* Define to 1 if you have the `m' library (-lm). */
-#undef HAVE_LIBM
+/* Have METIS */
+#undef HAVE_LIBMETIS
 
-/* Define to 1 if you have the `netcdf' library (-lnetcdf). */
-#undef HAVE_LIBNETCDF
+/* Have ParMETIS */
+#undef HAVE_LIBPARMETIS
 
-/* Define to 1 if you have the `netcdff' library (-lnetcdff). */
-#undef HAVE_LIBNETCDFF
+/* Have UDUNITS2 */
+#undef HAVE_LIBUDUNITS
 
-/* Define to 1 if you have the `pthread' library (-lpthread). */
-#undef HAVE_LIBPTHREAD
+/* Define to 1 if you have the <metis.h> header file. */
+#undef HAVE_METIS_H
 
-/* Define to 1 if you have the `stdc++' library (-lstdc++). */
-#undef HAVE_LIBSTDC__
+/* Define if MPI is available */
+#undef HAVE_MPI
 
-/* Define to 1 if you have the `vtkCommon' library (-lvtkCommon). */
-#undef HAVE_LIBVTKCOMMON
+/* Define if mpi_f08 module is available */
+#undef HAVE_MPI_F08
 
-/* Define to 1 if you have the `vtkexpat' library (-lvtkexpat). */
-#undef HAVE_LIBVTKEXPAT
+/* Define if OpenMP is enabled */
+#undef HAVE_OPENMP
 
-/* Define to 1 if you have the `vtkFiltering' library (-lvtkFiltering). */
-#undef HAVE_LIBVTKFILTERING
+/* Define to 1 if you have the <parmetis.h> header file. */
+#undef HAVE_PARMETIS_H
 
-/* Define to 1 if you have the `vtkGraphics' library (-lvtkGraphics). */
-#undef HAVE_LIBVTKGRAPHICS
+/* Define if ParMETIS major version is 3 or lower */
+#undef HAVE_PARMETIS_V3
 
-/* Define to 1 if you have the `vtkIO' library (-lvtkIO). */
-#undef HAVE_LIBVTKIO
-
-/* Define to 1 if you have the `vtksys' library (-lvtksys). */
-#undef HAVE_LIBVTKSYS
-
-/* Define to 1 if you have the `vtkzlib' library (-lvtkzlib). */
-#undef HAVE_LIBVTKZLIB
-
-/* Define to 1 if you have the <memory.h> header file. */
-#undef HAVE_MEMORY_H
-
-/* Define if you have ParMetis library. */
-#undef HAVE_PARMETIS
-
-/* Define if you have the PETSc library. */
+/* Have PETSc */
 #undef HAVE_PETSC
 
-/* Define if you have petsc fortran modules. */
-#undef HAVE_PETSC_MODULES
-
-/* If available, contains the Python version number currently in use. */
+/* Define to 1 to embed Python */
 #undef HAVE_PYTHON
+
+/* Have libspud */
+#undef HAVE_SPUD
 
 /* Define to 1 if you have the <stdint.h> header file. */
 #undef HAVE_STDINT_H
+
+/* Define to 1 if you have the <stdio.h> header file. */
+#undef HAVE_STDIO_H
 
 /* Define to 1 if you have the <stdlib.h> header file. */
 #undef HAVE_STDLIB_H
@@ -135,11 +130,23 @@
 /* Define to 1 if you have the <unistd.h> header file. */
 #undef HAVE_UNISTD_H
 
-/* Define if you have zoltan library. */
+/* Define to 1 if VTK is available */
+#undef HAVE_VTK
+
+/* Have Zoltan */
 #undef HAVE_ZOLTAN
 
-/* Define to 1 if `sizeof (long int)' = 8. Obsolete, use `SIZEOF_LONG_INT'. */
-#undef LONG_64_BITS
+/* Define to 1 if you have the <zoltan.h> header file. */
+#undef HAVE_ZOLTAN_H
+
+/* Building on Linux */
+#undef LINUX
+
+/* Define to the sub-directory where libtool stores uninstalled libraries. */
+#undef LT_OBJDIR
+
+/* Disable asserts */
+#undef NDEBUG
 
 /* Define to the address where bug reports for this package should be sent. */
 #undef PACKAGE_BUGREPORT
@@ -159,14 +166,31 @@
 /* Define to the version of this package. */
 #undef PACKAGE_VERSION
 
-/* The size of `long int', as computed by sizeof. */
-#undef SIZEOF_LONG_INT
+/* Define to 1 if Fortran provides signal() */
+#undef SIGNAL
+
+/* Define to 1 if signal() accepts a third flag argument */
+#undef SIGNAL_HAVE_FLAG
 
 /* The size of `void *', as computed by sizeof. */
 #undef SIZEOF_VOID_P
 
-/* Define to 1 if you have the ANSI C header files. */
+/* Define to 1 if all of the C90 standard headers exist (not just the ones
+   required in a freestanding environment). This macro is provided for
+   backward compatibility; new code need not use it. */
 #undef STDC_HEADERS
 
-/* Define to 1 if the X Window System is missing or not being used. */
-#undef X_DISPLAY_MISSING
+/* Fortran stream I/O */
+#undef STREAM_IO
+
+/* Use FEMDEM */
+#undef USING_FEMDEM
+
+/* Use PHREEQC */
+#undef USING_PHREEQC
+
+/* Use OASIS psmile */
+#undef USING_PSMILE
+
+/* Use XGBoost */
+#undef USING_XGBOOST

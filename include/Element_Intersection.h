@@ -30,6 +30,7 @@
 #define ELEMENT_INTERSECTION_H
 
 #include "confdefs.h"
+#include "fmangle.h"
 
 #include "Wm4Intersector.h"
 #include "Wm4IntrTriangle2Triangle2.h"

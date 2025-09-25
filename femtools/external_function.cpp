@@ -26,6 +26,7 @@
     USA
 */
 #include <confdefs.h>
+#include "fmangle.h"
 
 #include <algorithm>
 #include <cassert>

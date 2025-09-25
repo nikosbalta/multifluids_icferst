@@ -1,3 +1,6 @@
+#include "confdefs.h"
+#include "fmangle.h"
+
 #define ALLOW_IMPORT_ARRAY
 #include "python_statec.h"
 #include <stdio.h>

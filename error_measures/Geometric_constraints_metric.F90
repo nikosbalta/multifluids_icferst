@@ -6,7 +6,8 @@ module geometric_constraints_metric
 
   use spud
   use fldebug
-  use mpi_interfaces, only: mpi_allreduce
+  ! use mpi_interfaces, only: mpi_allreduce
+  use mpi, only: MPI_Allreduce, MPI_SUM
   use parallel_tools
   use metric_tools
   use fields

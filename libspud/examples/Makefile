@@ -24,11 +24,11 @@
 #    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307
 #    USA
 
-FC      = gfortran
-FCFLAGS = -I../include -O3 -ffast-math -frecord-marker=4 -I/usr/include -ffree-line-length-none -ffixed-line-length-none 
+FC      = /usr/bin/mpifort
+FCFLAGS = -I../include -O3 -fPIC -I/usr/include -ffree-line-length-none -ffixed-line-length-none 
 
-CXX = g++ -I../include
-CXXFLAGS=  -DUSING_GFORTRAN=1 -DNDEBUG=1 -O3  -I../include
+CXX = /usr/bin/mpicxx -I../include
+CXXFLAGS=  -DNDEBUG=1 -O3 -fPIC -I../include
 
 LIB = ../libspud.a
 

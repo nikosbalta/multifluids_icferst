@@ -1,0 +1,2 @@
+/bin/sh: 1: @MAKE@: not found
+make[1]: *** [Makefile:7: clean] Error 127

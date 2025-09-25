@@ -27,7 +27,7 @@ USA
 */
 
 
-
+#include "fmangle.h"
 #include "confdefs.h"
 #include "string.h"
 

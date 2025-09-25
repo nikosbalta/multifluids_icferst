@@ -1,16 +1,14 @@
 /* include/config.h.  Generated from config.h.in by configure.  */
-/* include/config.h.in.  Generated from configure.in by autoheader.  */
+/* include/config.h.in.  Generated from configure.ac by autoheader.  */
 
-/* Define to dummy `main' function (if any) required to link to the Fortran
-   libraries. */
-/* #undef F77_DUMMY_MAIN */
+/* Building on Darwin */
+/* #undef DARWIN */
 
-/* Define to a macro mangling the given C identifier (in lower and upper
-   case), which must not contain underscores, for linking with Fortran. */
-#define F77_FUNC(name,NAME) name ## _
+/* Enable debug code */
+/* #undef DDEBUG */
 
-/* As F77_FUNC, but for C identifiers containing underscores. */
-#define F77_FUNC_(name,NAME) name ## _
+/* Default REAL=8 */
+#define DOUBLEP 1
 
 /* Define to dummy `main' function (if any) required to link to the Fortran
    libraries. */
@@ -19,11 +17,14 @@
 /* Define if F77 and FC dummy `main' functions are identical. */
 /* #undef FC_DUMMY_MAIN_EQ_F77 */
 
-/* Define if you have libadjoint. */
-/* #undef HAVE_ADJOINT */
+/* Have libadaptivity */
+#define HAVE_ADAPTIVITY 1
 
-/* Define if you have a BLAS library. */
-#define HAVE_BLAS 1
+/* Define to 1 if you have the <dlfcn.h> header file. */
+#define HAVE_DLFCN_H 1
+
+/* Have Exodus-II */
+/* #undef HAVE_EXODUSII */
 
 /* Define to 1 if you have the file `hyperlight/Hyperlight.cpp'. */
 /* #undef HAVE_HYPERLIGHT_HYPERLIGHT_CPP */
@@ -43,80 +44,74 @@
 /* Define to 1 if you have the file `hyperlight/Sky.h'. */
 /* #undef HAVE_HYPERLIGHT_SKY_H */
 
-/* Define if you have hypre library. */
+/* Have Hypre preconditioners */
 #define HAVE_HYPRE 1
+
+/* Define to 1 if you have the <HYPRE.h> header file. */
+#define HAVE_HYPRE_H 1
+
+/* Define to 1 if you have the <hypre/HYPRE.h> header file. */
+#define HAVE_HYPRE_HYPRE_H 1
 
 /* Define to 1 if you have the <inttypes.h> header file. */
 #define HAVE_INTTYPES_H 1
 
-/* Define if you have LAPACK library. */
-#define HAVE_LAPACK 1
+/* Have Judy */
+#define HAVE_JUDY 1
 
 /* Define to 1 if you have the `arpack' library (-larpack). */
 /* #undef HAVE_LIBARPACK */
 
-/* Define to 1 if you have the `dl' library (-ldl). */
-/* #undef HAVE_LIBDL */
+/* Define to 1 if you have the `blas' library (-lblas). */
+/* #undef HAVE_LIBBLAS */
 
-/* Define to 1 if you have the `exodus' library (-lexodus). */
-/* #undef HAVE_LIBEXODUS */
+/* Have CGAL */
+/* #undef HAVE_LIBCGAL */
 
-/* Define to 1 if you have the `exoIIv2c' library (-lexoIIv2c). */
-/* #undef HAVE_LIBEXOIIV2C */
+/* Define to 1 if you have the `lapack' library (-llapack). */
+/* #undef HAVE_LIBLAPACK */
 
-/* Define to 1 if you have the `m' library (-lm). */
-#define HAVE_LIBM 1
+/* Have METIS */
+#define HAVE_LIBMETIS 1
 
-/* Define to 1 if you have the `netcdf' library (-lnetcdf). */
-#define HAVE_LIBNETCDF 1
+/* Have ParMETIS */
+#define HAVE_LIBPARMETIS 1
 
-/* Define to 1 if you have the `netcdff' library (-lnetcdff). */
-#define HAVE_LIBNETCDFF 1
+/* Have UDUNITS2 */
+/* #undef HAVE_LIBUDUNITS */
 
-/* Define to 1 if you have the `pthread' library (-lpthread). */
-#define HAVE_LIBPTHREAD 1
+/* Define to 1 if you have the <metis.h> header file. */
+#define HAVE_METIS_H 1
 
-/* Define to 1 if you have the `stdc++' library (-lstdc++). */
-#define HAVE_LIBSTDC__ 1
+/* Define if MPI is available */
+#define HAVE_MPI 1
 
-/* Define to 1 if you have the `vtkCommon' library (-lvtkCommon). */
-/* #undef HAVE_LIBVTKCOMMON */
+/* Define if mpi_f08 module is available */
+#define HAVE_MPI_F08 1
 
-/* Define to 1 if you have the `vtkexpat' library (-lvtkexpat). */
-/* #undef HAVE_LIBVTKEXPAT */
+/* Define if OpenMP is enabled */
+#define HAVE_OPENMP 1
 
-/* Define to 1 if you have the `vtkFiltering' library (-lvtkFiltering). */
-/* #undef HAVE_LIBVTKFILTERING */
+/* Define to 1 if you have the <parmetis.h> header file. */
+#define HAVE_PARMETIS_H 1
 
-/* Define to 1 if you have the `vtkGraphics' library (-lvtkGraphics). */
-/* #undef HAVE_LIBVTKGRAPHICS */
+/* Define if ParMETIS major version is 3 or lower */
+/* #undef HAVE_PARMETIS_V3 */
 
-/* Define to 1 if you have the `vtkIO' library (-lvtkIO). */
-/* #undef HAVE_LIBVTKIO */
+/* Have PETSc */
+#define HAVE_PETSC 1
 
-/* Define to 1 if you have the `vtksys' library (-lvtksys). */
-/* #undef HAVE_LIBVTKSYS */
+/* Define to 1 to embed Python */
+#define HAVE_PYTHON 1
 
-/* Define to 1 if you have the `vtkzlib' library (-lvtkzlib). */
-/* #undef HAVE_LIBVTKZLIB */
-
-/* Define to 1 if you have the <memory.h> header file. */
-#define HAVE_MEMORY_H 1
-
-/* Define if you have ParMetis library. */
-/* #undef HAVE_PARMETIS */
-
-/* Define if you have the PETSc library. */
-/* #undef HAVE_PETSC */
-
-/* Define if you have petsc fortran modules. */
-/* #undef HAVE_PETSC_MODULES */
-
-/* If available, contains the Python version number currently in use. */
-#define HAVE_PYTHON "3.12"
+/* Have libspud */
+#define HAVE_SPUD 1
 
 /* Define to 1 if you have the <stdint.h> header file. */
 #define HAVE_STDINT_H 1
+
+/* Define to 1 if you have the <stdio.h> header file. */
+#define HAVE_STDIO_H 1
 
 /* Define to 1 if you have the <stdlib.h> header file. */
 #define HAVE_STDLIB_H 1
@@ -136,38 +131,67 @@
 /* Define to 1 if you have the <unistd.h> header file. */
 #define HAVE_UNISTD_H 1
 
-/* Define if you have zoltan library. */
+/* Define to 1 if VTK is available */
+#define HAVE_VTK 1
+
+/* Have Zoltan */
 /* #undef HAVE_ZOLTAN */
 
-/* Define to 1 if `sizeof (long int)' = 8. Obsolete, use `SIZEOF_LONG_INT'. */
-#define LONG_64_BITS 1
+/* Define to 1 if you have the <zoltan.h> header file. */
+/* #undef HAVE_ZOLTAN_H */
+
+/* Building on Linux */
+#define LINUX 1
+
+/* Define to the sub-directory where libtool stores uninstalled libraries. */
+#define LT_OBJDIR ".libs/"
+
+/* Disable asserts */
+#define NDEBUG 1
 
 /* Define to the address where bug reports for this package should be sent. */
-#define PACKAGE_BUGREPORT ""
+#define PACKAGE_BUGREPORT "bugs@example.org"
 
 /* Define to the full name of this package. */
-#define PACKAGE_NAME "fluidity"
+#define PACKAGE_NAME "ICFERST"
 
 /* Define to the full name and version of this package. */
-#define PACKAGE_STRING "fluidity None"
+#define PACKAGE_STRING "ICFERST 0.0.0"
 
 /* Define to the one symbol short name of this package. */
-#define PACKAGE_TARNAME "fluidity"
+#define PACKAGE_TARNAME "icferst"
 
 /* Define to the home page for this package. */
 #define PACKAGE_URL ""
 
 /* Define to the version of this package. */
-#define PACKAGE_VERSION "None"
+#define PACKAGE_VERSION "0.0.0"
 
-/* The size of `long int', as computed by sizeof. */
-#define SIZEOF_LONG_INT 8
+/* Define to 1 if Fortran provides signal() */
+#define SIGNAL 1
+
+/* Define to 1 if signal() accepts a third flag argument */
+/* #undef SIGNAL_HAVE_FLAG */
 
 /* The size of `void *', as computed by sizeof. */
 #define SIZEOF_VOID_P 8
 
-/* Define to 1 if you have the ANSI C header files. */
+/* Define to 1 if all of the C90 standard headers exist (not just the ones
+   required in a freestanding environment). This macro is provided for
+   backward compatibility; new code need not use it. */
 #define STDC_HEADERS 1
 
-/* Define to 1 if the X Window System is missing or not being used. */
-/* #undef X_DISPLAY_MISSING */
+/* Fortran stream I/O */
+#define STREAM_IO 1
+
+/* Use FEMDEM */
+/* #undef USING_FEMDEM */
+
+/* Use PHREEQC */
+/* #undef USING_PHREEQC */
+
+/* Use OASIS psmile */
+/* #undef USING_PSMILE */
+
+/* Use XGBoost */
+/* #undef USING_XGBOOST */

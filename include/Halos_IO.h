@@ -30,6 +30,7 @@
 #define HALOS_IO_H
 
 #include "confdefs.h"
+#include "fmangle.h"
 #include "Tokenize.h"
 
 #ifdef HAVE_MPI

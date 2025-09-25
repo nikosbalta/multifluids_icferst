@@ -26,6 +26,9 @@
    USA
 */
 
+/* Fortran name-mangling helpers */
+#include "../include/fmangle.h"
+#include <mpi.h>
 #include "Profiler.h"
 
 using namespace std;

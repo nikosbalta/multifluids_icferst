@@ -37,6 +37,9 @@ module sam_integration
   use elements
   use spud
   use mpi_interfaces
+  use mpi, only: &
+       MPI_STATUS_SIZE, MPI_SUCCESS, MPI_REQUEST_NULL, &
+       MPI_STATUS_IGNORE, MPI_STATUSES_IGNORE, MPI_COMM_WORLD
   use parallel_tools
   use memory_diagnostics
   use data_structures

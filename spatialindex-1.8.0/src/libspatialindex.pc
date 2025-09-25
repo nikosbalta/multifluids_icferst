@@ -1,4 +1,4 @@
-prefix=/media/hh210/data2/ICFEMRES/ICFERST_petsc3.19/spatialindex-1.8.0/..
+prefix=/home/nbaltas/dev_ub24/multifluids_icferst/spatialindex-1.8.0/..
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib
 includedir=${prefix}/include
@@ -7,6 +7,6 @@ Name: libspatialindex
 Description: Generic C/C++ library for spatial indexing
 Requires: 
 Version: 1.8.0
-Libs: -L${exec_prefix}/lib   
+Libs: -L${exec_prefix}/lib 
 Cflags: -I${includedir}/spatialindex -Wall -Wno-long-long -pedantic  -D_GNU_SOURCE
 

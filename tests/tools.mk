@@ -1,2 +1,2 @@
-FC = mpif90
+FC = /usr/bin/mpif90
 SED= /usr/bin/sed

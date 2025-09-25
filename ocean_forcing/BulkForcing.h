@@ -28,10 +28,10 @@
 #ifndef BULKFORCING_H
 #define BULKFORCING_H
 
+#include "fmangle.h"   // defines F77_FUNC
 #include <string>
 #include <stdio.h>
 #include <stdlib.h>
-
 
 #define NCAR 0
 #define COARE3 1

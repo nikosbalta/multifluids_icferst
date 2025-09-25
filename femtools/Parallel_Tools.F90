@@ -29,9 +29,10 @@
 
 module parallel_tools
 
+  use, intrinsic :: iso_c_binding, only: c_int
+  use mpi,    only: MPI_COMM_WORLD   ! legacy (integer-handle) interface
   use fldebug
   use mpi_interfaces
-  use iso_c_binding
   use global_parameters, only: is_active_process, no_active_processes
 #ifdef _OPENMP
   use omp_lib
@@ -40,6 +41,9 @@ module parallel_tools
 
   private
 
+  ! Declaration first (legacy mpi: integer handle)
+  integer(c_int), bind(c), save :: MPI_COMM_FEMTOOLS = MPI_COMM_WORLD
+
   public :: halgetnb, halgetnb_simple, abort_if_in_parallel_region
   public :: allor, alland, allmax, allmin, allsum, allmean, allfequals,&
        getnprocs, getpinteger, getpreal, getprocno, getrank, &
@@ -47,7 +51,7 @@ module parallel_tools
        pending_communication, valid_communicator, next_mpi_tag, &
        MPI_COMM_FEMTOOLS, set_communicator
 
-  integer(c_int), bind(c) :: MPI_COMM_FEMTOOLS = MPI_COMM_WORLD
+!  integer(c_int), bind(c) :: MPI_COMM_FEMTOOLS = MPI_COMM_WORLD
 
   interface allmax
     module procedure allmax_integer, allmax_real

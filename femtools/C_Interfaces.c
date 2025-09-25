@@ -27,6 +27,8 @@
 */
 
 #include "confdefs.h"
+/* Fortran name-mangling helpers */
+#include "../include/fmangle.h"
 
 #ifdef DDEBUG
 #include <assert.h>

@@ -3,6 +3,38 @@
 
 #include "confdefs.h"
 
+/* --- Fortran name-mangling compatibility -------------------------------
+/* Bridge newer Autoconf FC_FUNC to legacy F77_FUNC used in the codebase */
+/* Make sure config.h (where Autoconf writes FC_FUNC/F77_FUNC) is visible */
+#ifdef HAVE_CONFIG_H
+#  include "config.h"
+#endif
+
+/* If only the modern names exist, alias them to the legacy ones */
+#ifndef F77_FUNC
+# if defined(FC_FUNC) && defined(FC_FUNC_)
+#  define F77_FUNC(name,NAME)  FC_FUNC(name,NAME)
+#  define F77_FUNC_(name,NAME) FC_FUNC_(name,NAME)
+# endif
+#endif
+
+/* Final fallback: common gfortran/g77 convention: trailing underscore */
+#ifndef F77_FUNC
+# define F77_FUNC(name,NAME)  name ##_
+# define F77_FUNC_(name,NAME) name ##_
+#endif
+
+
+/* If REAL isn’t defined by your usual precision header, provide a safe fallback */
+#ifndef REAL
+#  ifdef DOUBLEP
+#    define REAL double
+#  else
+#    define REAL float
+#  endif
+#endif
+/* ---------------------------------------------------------------------- */
+
 #define fl_fldopen_fc F77_FUNC_(fl_fldopen, FL_FLDOPEN)
 #define fl_fldread_fc F77_FUNC_(fl_fldread, FL_FLDREAD)
 #define fl_fldclose_fc F77_FUNC_(fl_fldclose, FL_FLDCLOSE)

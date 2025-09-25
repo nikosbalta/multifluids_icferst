@@ -23,7 +23,6 @@
 #define HAVE_LIBSTDC__ 1
 #define HAVE_LIBM 1
 #define HAVE_LIBPTHREAD 1
-#define USING_GFORTRAN 1
 #define NDEBUG 1
 #define HAVE_MPI 1
 #define HAVE_MPI_CXX 1

@@ -3170,7 +3170,8 @@ end if
       !Nothing to do since we have pointers
 #else
     !For intel compilers we perform a direct reshaping of memory
-    Velocity%val = reshape(Mdims%ndim, Mdims%nphase, Mdims%u_nonods)
+    !Velocity%val = reshape(Mdims%ndim, Mdims%nphase, Mdims%u_nonods)
+    Velocity%val = reshape(packed_vel%val, shape=(/ Mdims%ndim, Mdims%nphase, Mdims%u_nonods /))
     call deallocate(packed_vel); call deallocate(rhs)
 #endif
 

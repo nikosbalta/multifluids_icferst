@@ -1,4 +1,6 @@
 #include "CGAL_Tools_C.h"
+/* Fortran name-mangling helpers */
+#include "../include/fmangle.h"
 
 extern "C"
 {

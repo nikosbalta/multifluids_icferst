@@ -42,6 +42,8 @@
 )
 
 #include "confdefs.h"
+/* Fortran name-mangling helpers */
+#include "../include/fmangle.h"
 
 
 extern "C"

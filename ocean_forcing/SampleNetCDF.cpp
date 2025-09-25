@@ -21,6 +21,7 @@
  *    Contact info: gerard.j.gorman@gmail.com/g.gorman@imperial.ac.uk
  */
 
+#include "../include/fmangle.h"
 #include <cassert>
 #include <iostream>
 #include <map>
